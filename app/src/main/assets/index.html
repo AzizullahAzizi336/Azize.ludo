@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>زما موسم</title>
+<style>
+:root{font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#f7fbff;background:#0b1d32}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#24527a 0,#102a43 38%,#091728 100%);padding:22px 16px 36px}
+main{max-width:560px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:22px;font-weight:800}.sub{color:#b8cce0;font-size:12px;margin-top:5px}
+.pill{border:1px solid #ffffff30;border-radius:30px;padding:8px 12px;color:#dcecff;font-size:12px}
+.search{display:flex;gap:8px;margin-bottom:14px}.search input{min-width:0;flex:1;border:1px solid #ffffff30;border-radius:14px;background:#ffffff12;color:white;padding:14px;font-size:15px;outline:none}.search input::placeholder{color:#b5c7d8}
+button{border:0;border-radius:14px;padding:12px 15px;background:#f4b942;color:#17283a;font-weight:800;font-size:14px;cursor:pointer}
+.location{width:100%;background:#ffffff16;color:#eaf5ff;border:1px solid #ffffff30;margin-bottom:15px}
+#status{min-height:22px;color:#ffda91;font-size:12px;margin:4px 2px 10px}
+.hero{border:1px solid #ffffff24;background:linear-gradient(140deg,#ffffff20,#ffffff08);border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 50px #0003}
+.city{font-size:20px;font-weight:700}.date{color:#c4d5e5;font-size:12px;margin-top:7px}.weather-icon{font-size:68px;line-height:1.35;margin-top:10px}.temp{font-size:64px;font-weight:800;letter-spacing:-3px;line-height:1.1}.condition{font-size:17px;color:#e5eff8;margin-top:7px}.feels{font-size:12px;color:#c1d2e2;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.metric{background:#ffffff12;border:1px solid #ffffff18;border-radius:17px;padding:14px 8px;text-align:center}.metric .ico{font-size:21px}.metric b{display:block;font-size:16px;margin:7px 0 4px}.metric small{color:#c1d2e2;font-size:11px}
+.section-title{font-size:17px;font-weight:800;margin:24px 2px 12px}.forecast{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}.day{flex:0 0 104px;text-align:center;background:#ffffff12;border:1px solid #ffffff18;border-radius:17px;padding:13px 8px}.day small{color:#c6d7e7;font-size:11px}.day .ico{font-size:27px;margin:9px 0}.day b{font-size:14px;display:block}.day em{font-style:normal;color:#c1d2e2;font-size:11px}
+footer{text-align:center;color:#8fa8bf;font-size:10px;margin-top:24px}
+@media(max-width:360px){.temp{font-size:54px}.metric{padding:12px 4px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="brand">🌤️ زما موسم</div><div class="sub">د هوا حالاتو ژوندۍ وړاندوینه</div></div><span class="pill">پښتو</span></header>
+<div class="search"><input id="cityInput" value="Parachinar" placeholder="د ښار نوم ولیکئ..." aria-label="د ښار نوم"><button onclick="searchCity()">لټون</button></div>
+<button class="location" onclick="askLocation()">📍 زما اوسنی ځای</button>
+<div id="status">د موسم معلومات ترلاسه کېږي...</div>
+<section class="hero">
+<div class="city" id="city">پاراچنار</div><div class="date" id="date"></div>
+<div class="weather-icon" id="icon">🌤️</div><div class="temp" id="temp">--°</div>
+<div class="condition" id="condition">معلومات ترلاسه کېږي</div><div class="feels" id="feels">احساس کېدونکې تودوخه: --°</div>
+</section>
+<div class="grid">
+<div class="metric"><div class="ico">💧</div><b id="humidity">--%</b><small>رطوبت</small></div>
+<div class="metric"><div class="ico">💨</div><b id="wind">-- km/h</b><small>د باد سرعت</small></div>
+<div class="metric"><div class="ico">🌧️</div><b id="rain">-- mm</b><small>اورښت</small></div>
+</div>
+<div class="section-title">د راتلونکو ۷ ورځو وړاندوینه</div>
+<div class="forecast" id="forecast"></div>
+<footer>معلومات: Open-Meteo · د انټرنېټ اړیکه اړینه ده</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const labels={0:"لمرینه هوا",1:"اکثره لمرینه",2:"یوه اندازه ورېځ",3:"وریځمنه هوا",45:"لړه",48:"کنګل لرونکې لړه",51:"سپک څاڅکي",53:"منځني څاڅکي",55:"ډېر څاڅکي",61:"سپک باران",63:"منځنی باران",65:"دروند باران",71:"سپکه واوره",73:"منځنۍ واوره",75:"درنه واوره",80:"لنډ باران",81:"منځنی لنډ باران",82:"شدید لنډ باران",95:"تندر او برېښنا",96:"تندر او ږلۍ",99:"شدید تندر او ږلۍ"};
+function icon(code,day=1){if(code===0)return day?"☀️":"🌙";if(code<=2)return day?"🌤️":"☁️";if(code===3||code===45||code===48)return "☁️";if(code>=51&&code<=67||code>=80&&code<=82)return "🌧️";if(code>=71&&code<=77)return "❄️";if(code>=95)return "⛈️";return "🌦️"}
+function condition(code){return labels[code]||"د هوا حالت"}
+function say(msg){$("status").textContent=msg}
+function localDate(s){return new Date(s+"T12:00:00").toLocaleDateString("ps-AF",{weekday:"short",day:"numeric",month:"short"})}
+async function searchCity(){
+ const name=$("cityInput").value.trim();if(!name){say("مهرباني وکړئ د ښار نوم ولیکئ.");return}
+ say("د ښار لټون روان دی...");
+ try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)+"&count=1&language=ps&format=json");const j=await r.json();if(!j.results||!j.results.length)throw new Error("دا ښار پیدا نه شو. بل نوم وازمویئ.");const p=j.results[0];await loadWeather(p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join("،"))}
+ catch(e){say(e.message||"اړیکه ستونزه لري. بیا هڅه وکړئ.")}
+}
+async function loadWeather(lat,lon,name){
+ say("د "+name+" د موسم معلومات ترلاسه کېږي...");
+ try{
+ const url="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7";
+ const r=await fetch(url);if(!r.ok)throw new Error("د موسم سرچینه اوس ځواب نه ورکوي.");const d=await r.json(),c=d.current,days=d.daily;
+ $("city").textContent=name;$("date").textContent=new Date().toLocaleDateString("ps-AF",{weekday:"long",day:"numeric",month:"long"});
+ $("icon").textContent=icon(c.weather_code,c.is_day);$("temp").textContent=Math.round(c.temperature_2m)+"°";
+ $("condition").textContent=condition(c.weather_code);$("feels").textContent="احساس کېدونکې تودوخه: "+Math.round(c.apparent_temperature)+"°C";
+ $("humidity").textContent=c.relative_humidity_2m+"%";$("wind").textContent=Math.round(c.wind_speed_10m)+" km/h";$("rain").textContent=c.precipitation+" mm";
+ $("forecast").innerHTML=days.time.map((day,i)=>'<div class="day"><small>'+ (i===0?"نن":localDate(day)) +'</small><div class="ico">'+icon(days.weather_code[i])+'</div><b>'+Math.round(days.temperature_2m_max[i])+'° / '+Math.round(days.temperature_2m_min[i])+'°</b><em>د باران امکان: '+(days.precipitation_probability_max[i]??0)+'%</em></div>').join("");
+ say("معلومات تازه شول ✓");
+ }catch(e){say(e.message||"معلومات ترلاسه نه شول. انټرنېټ وګورئ.")}
+}
+function askLocation(){if(window.AndroidLocation)window.AndroidLocation.requestLocation();else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>setCoordinates(p.coords.latitude,p.coords.longitude),()=>locationError("موقعیت ترلاسه نه شو."));else locationError("موقعیت نه ملاتړ کېږي.")}
+window.setCoordinates=(lat,lon)=>loadWeather(lat,lon,"زما اوسنی ځای");
+window.locationError=msg=>say(msg);
+searchCity();
+</script>
+</body>
+</html>
