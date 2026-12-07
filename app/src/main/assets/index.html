@@ -7,24 +7,34 @@
 <title>زما موسم</title>
 <style>
 :root{font-family:Tahoma,"Noto Naskh Arabic",Arial,sans-serif;color:#f7fbff;background:#0b1d32}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#24527a 0,#102a43 38%,#091728 100%);padding:22px 16px 36px}
-main{max-width:560px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-size:22px;font-weight:800}.sub{color:#b8cce0;font-size:12px;margin-top:5px}
-.pill{border:1px solid #ffffff30;border-radius:30px;padding:8px 12px;color:#dcecff;font-size:12px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#24527a 0,#102a43 38%,#091728 100%);padding:22px 16px 36px;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.22;pointer-events:none}
+body:before{width:220px;height:220px;left:-80px;top:28%;background:#55b9e8;animation:orb 12s ease-in-out infinite alternate}
+body:after{width:170px;height:170px;right:-70px;bottom:8%;background:#f4b942;animation:orb 15s ease-in-out infinite alternate-reverse}
+@keyframes orb{to{transform:translate(35px,-30px) scale(1.18)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes glow{0%,100%{text-shadow:0 0 8px #ffe28a55}50%{text-shadow:0 0 28px #ffe28aaa}}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes pop{0%{transform:scale(.92);opacity:.4}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+main{max-width:560px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;animation:rise .65s ease both}.brand{font-size:22px;font-weight:800}.sub{color:#b8cce0;font-size:12px;margin-top:5px}
+.pill{border:1px solid #ffffff30;border-radius:30px;padding:8px 12px;color:#dcecff;font-size:12px}.sound{background:#ffffff16;color:#f7fbff;border:1px solid #ffffff30;padding:8px 11px;margin-right:6px;font-size:12px}
 .search{display:flex;gap:8px;margin-bottom:14px}.search input{min-width:0;flex:1;border:1px solid #ffffff30;border-radius:14px;background:#ffffff12;color:white;padding:14px;font-size:15px;outline:none}.search input::placeholder{color:#b5c7d8}
-button{border:0;border-radius:14px;padding:12px 15px;background:#f4b942;color:#17283a;font-weight:800;font-size:14px;cursor:pointer}
+button{border:0;border-radius:14px;padding:12px 15px;background:#f4b942;color:#17283a;font-weight:800;font-size:14px;cursor:pointer;transition:transform .18s ease,filter .18s ease}button:active{transform:scale(.95)}button:hover{filter:brightness(1.08)}
 .location{width:100%;background:#ffffff16;color:#eaf5ff;border:1px solid #ffffff30;margin-bottom:15px}
 #status{min-height:22px;color:#ffda91;font-size:12px;margin:4px 2px 10px}
-.hero{border:1px solid #ffffff24;background:linear-gradient(140deg,#ffffff20,#ffffff08);border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 50px #0003}
-.city{font-size:20px;font-weight:700}.date{color:#c4d5e5;font-size:12px;margin-top:7px}.weather-icon{font-size:68px;line-height:1.35;margin-top:10px}.temp{font-size:64px;font-weight:800;letter-spacing:-3px;line-height:1.1}.condition{font-size:17px;color:#e5eff8;margin-top:7px}.feels{font-size:12px;color:#c1d2e2;margin-top:8px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.metric{background:#ffffff12;border:1px solid #ffffff18;border-radius:17px;padding:14px 8px;text-align:center}.metric .ico{font-size:21px}.metric b{display:block;font-size:16px;margin:7px 0 4px}.metric small{color:#c1d2e2;font-size:11px}
-.section-title{font-size:17px;font-weight:800;margin:24px 2px 12px}.forecast{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}.day{flex:0 0 104px;text-align:center;background:#ffffff12;border:1px solid #ffffff18;border-radius:17px;padding:13px 8px}.day small{color:#c6d7e7;font-size:11px}.day .ico{font-size:27px;margin:9px 0}.day b{font-size:14px;display:block}.day em{font-style:normal;color:#c1d2e2;font-size:11px}
+.hero{border:1px solid #ffffff24;background:linear-gradient(140deg,#ffffff20,#ffffff08);background-size:200% 200%;animation:shimmer 9s ease infinite, rise .8s .1s both;border-radius:26px;padding:24px 20px;text-align:center;box-shadow:0 16px 50px #0003}
+.city{font-size:20px;font-weight:700}.date{color:#c4d5e5;font-size:12px;margin-top:7px}.weather-icon{font-size:68px;line-height:1.35;margin-top:10px;display:inline-block;animation:floaty 3.5s ease-in-out infinite,glow 3s ease-in-out infinite}.temp{font-size:64px;font-weight:800;letter-spacing:-3px;line-height:1.1;animation:pop .6s ease both}.condition{font-size:17px;color:#e5eff8;margin-top:7px}.feels{font-size:12px;color:#c1d2e2;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.metric{background:#ffffff12;border:1px solid #ffffff18;border-radius:17px;padding:14px 8px;text-align:center;animation:rise .65s both}.metric:nth-child(2){animation-delay:.12s}.metric:nth-child(3){animation-delay:.24s}.metric .ico{font-size:21px}.metric b{display:block;font-size:16px;margin:7px 0 4px}.metric small{color:#c1d2e2;font-size:11px}
+.section-title{font-size:17px;font-weight:800;margin:24px 2px 12px}.forecast{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}.day{flex:0 0 104px;text-align:center;background:#ffffff12;border:1px solid #ffffff18;border-radius:17px;padding:13px 8px;animation:rise .55s both;transition:transform .2s ease}.day:active{transform:translateY(-4px)}.day .ico{animation:floaty 3.8s ease-in-out infinite}.day small{color:#c6d7e7;font-size:11px}.day .ico{font-size:27px;margin:9px 0}.day b{font-size:14px;display:block}.day em{font-style:normal;color:#c1d2e2;font-size:11px}
 footer{text-align:center;color:#8fa8bf;font-size:10px;margin-top:24px}
 @media(max-width:360px){.temp{font-size:54px}.metric{padding:12px 4px}}
 </style>
 </head>
 <body>
 <main>
-<header class="top"><div><div class="brand">🌤️ زما موسم</div><div class="sub">د هوا حالاتو ژوندۍ وړاندوینه</div></div><span class="pill">پښتو</span></header>
+<header class="top"><div><div class="brand">🌤️ زما موسم</div><div class="sub">د هوا حالاتو ژوندۍ وړاندوینه</div></div><div><button class="sound" id="soundBtn" onclick="toggleSound()">🔇 غږ بند</button><span class="pill">پښتو</span></div></header>
 <div class="search"><input id="cityInput" value="Parachinar" placeholder="د ښار نوم ولیکئ..." aria-label="د ښار نوم"><button onclick="searchCity()">لټون</button></div>
 <button class="location" onclick="askLocation()">📍 زما اوسنی ځای</button>
 <div id="status">د موسم معلومات ترلاسه کېږي...</div>
@@ -47,6 +57,10 @@ const $=id=>document.getElementById(id);
 const labels={0:"لمرینه هوا",1:"اکثره لمرینه",2:"یوه اندازه ورېځ",3:"وریځمنه هوا",45:"لړه",48:"کنګل لرونکې لړه",51:"سپک څاڅکي",53:"منځني څاڅکي",55:"ډېر څاڅکي",61:"سپک باران",63:"منځنی باران",65:"دروند باران",71:"سپکه واوره",73:"منځنۍ واوره",75:"درنه واوره",80:"لنډ باران",81:"منځنی لنډ باران",82:"شدید لنډ باران",95:"تندر او برېښنا",96:"تندر او ږلۍ",99:"شدید تندر او ږلۍ"};
 function icon(code,day=1){if(code===0)return day?"☀️":"🌙";if(code<=2)return day?"🌤️":"☁️";if(code===3||code===45||code===48)return "☁️";if(code>=51&&code<=67||code>=80&&code<=82)return "🌧️";if(code>=71&&code<=77)return "❄️";if(code>=95)return "⛈️";return "🌦️"}
 function condition(code){return labels[code]||"د هوا حالت"}
+let soundOn=false,audioCtx=null;
+function toggleSound(){soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊 غږ چالان":"🔇 غږ بند";if(soundOn)playTone(660,.12)}
+function playTone(freq=520,duration=.07){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration)}catch(e){}}
+document.addEventListener("click",e=>{if(e.target.closest("button"))playTone(520,.06)});
 function say(msg){$("status").textContent=msg}
 function localDate(s){return new Date(s+"T12:00:00").toLocaleDateString("ps-AF",{weekday:"short",day:"numeric",month:"short"})}
 async function searchCity(){
@@ -65,7 +79,7 @@ async function loadWeather(lat,lon,name){
  $("condition").textContent=condition(c.weather_code);$("feels").textContent="احساس کېدونکې تودوخه: "+Math.round(c.apparent_temperature)+"°C";
  $("humidity").textContent=c.relative_humidity_2m+"%";$("wind").textContent=Math.round(c.wind_speed_10m)+" km/h";$("rain").textContent=c.precipitation+" mm";
  $("forecast").innerHTML=days.time.map((day,i)=>'<div class="day"><small>'+ (i===0?"نن":localDate(day)) +'</small><div class="ico">'+icon(days.weather_code[i])+'</div><b>'+Math.round(days.temperature_2m_max[i])+'° / '+Math.round(days.temperature_2m_min[i])+'°</b><em>د باران امکان: '+(days.precipitation_probability_max[i]??0)+'%</em></div>').join("");
- say("معلومات تازه شول ✓");
+ say("معلومات تازه شول ✓");playTone(740,.18);
  }catch(e){say(e.message||"معلومات ترلاسه نه شول. انټرنېټ وګورئ.")}
 }
 function askLocation(){if(window.AndroidLocation)window.AndroidLocation.requestLocation();else if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>setCoordinates(p.coords.latitude,p.coords.longitude),()=>locationError("موقعیت ترلاسه نه شو."));else locationError("موقعیت نه ملاتړ کېږي.")}
